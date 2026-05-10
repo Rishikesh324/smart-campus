@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Manage Event</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="glass fade-in" style="max-width: 800px; margin: 0 auto; padding: 2rem;">
+        <h2 style="color: var(--primary); margin-bottom: 1.5rem;" th:text="${event.id == null ? 'Create New Event' : 'Edit Event: ' + event.title}">Manage Event</h2>
+
+        <form th:action="@{/admin/events}" th:object="${event}" method="post">
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="form-group">
+                <label for="title">Event Title</label>
+                <input type="text" id="title" th:field="*{title}">
+                <span class="text-danger" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="eventDate">Date and Time</label>
+                <input type="datetime-local" id="eventDate" th:field="*{eventDate}">
+                <span class="text-danger" th:if="${#fields.hasErrors('eventDate')}" th:errors="*{eventDate}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" th:field="*{location}">
+                <span class="text-danger" th:if="${#fields.hasErrors('location')}" th:errors="*{location}"></span>
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+                <div class="form-group" style="flex: 1;">
+                    <label for="department">Department</label>
+                    <input type="text" id="department" th:field="*{department}">
+                    <span class="text-danger" th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></span>
+                </div>
+
+                <div class="form-group" style="flex: 1;">
+                    <label for="type">Event Type</label>
+                    <input type="text" id="type" th:field="*{type}" placeholder="e.g. Workshop, Seminar">
+                    <span class="text-danger" th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" th:field="*{description}" rows="5"></textarea>
+                <span class="text-danger" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                <button type="submit" class="btn" style="flex: 1;" th:text="${event.id == null ? 'Create Event' : 'Update Event'}">Save</button>
+                <a th:href="@{/admin/dashboard}" class="btn btn-secondary" style="flex: 1;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

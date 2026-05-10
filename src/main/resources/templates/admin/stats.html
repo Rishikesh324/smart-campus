@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Registration Statistics</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;" class="fade-in">
+        <h2 style="color: var(--primary);">Registration Statistics</h2>
+        <a th:href="@{/admin/dashboard}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+    <div class="glass fade-in" style="max-width: 800px; margin: 0 auto; padding: 2rem;">
+        
+        <table th:if="${not #lists.isEmpty(stats)}">
+            <thead>
+                <tr>
+                    <th>Event Title</th>
+                    <th>Total Registrations</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="stat : ${stats}">
+                    <td th:text="${stat.title}"></td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <span th:text="${stat.count}" style="font-weight: bold; width: 2rem;"></span>
+                            <div style="height: 12px; background: rgba(79, 70, 229, 0.2); border-radius: 6px; flex: 1; overflow: hidden;">
+                                <div style="height: 100%; background: var(--primary); border-radius: 6px;" 
+                                     th:styleappend="'width: ' + (${stat.count} * 5) + '%; max-width: 100%;'"></div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div th:if="${#lists.isEmpty(stats)}" class="alert alert-danger" style="background: rgba(254,226,226,0.5);">
+            No registrations found.
+        </div>
+    </div>
+</div>
+</body>
+</html>

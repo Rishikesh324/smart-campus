@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>My Registrations</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="glass fade-in" style="max-width: 800px; margin: 0 auto; padding: 2rem;">
+        <h2 style="color: var(--primary); margin-bottom: 1.5rem;">Lookup My Registrations</h2>
+        
+        <form th:action="@{/my-registrations}" method="get" style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+            <input type="text" name="identifier" th:value="${param.identifier}" placeholder="Enter Email or Student ID" required style="flex: 1;">
+            <button type="submit" class="btn">Search</button>
+        </form>
+
+        <div th:if="${registrations != null}">
+            <h3 style="margin-bottom: 1rem;">Results</h3>
+            <div th:if="${#lists.isEmpty(registrations)}" class="alert alert-danger" style="background: rgba(254,226,226,0.5);">
+                No registrations found for this identifier.
+            </div>
+            
+            <table th:if="${not #lists.isEmpty(registrations)}" class="glass">
+                <thead>
+                    <tr>
+                        <th>Event Name</th>
+                        <th>Date</th>
+                        <th>Location</th>
+                        <th>Registration Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="reg : ${registrations}">
+                        <td th:text="${reg.event.title}"></td>
+                        <td th:text="${#temporals.format(reg.event.eventDate, 'dd-MM-yyyy HH:mm')}"></td>
+                        <td th:text="${reg.event.location}"></td>
+                        <td th:text="${#temporals.format(reg.registrationTime, 'dd-MM-yyyy HH:mm')}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

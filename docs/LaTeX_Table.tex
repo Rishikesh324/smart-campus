@@ -1,0 +1,44 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{titlesec}
+
+% Adjusting heading styles slightly for better fit
+\titleformat{\section}{\Large\bfseries}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries}{}{0em}{}
+
+\begin{document}
+
+\section*{Results and Discussions}
+
+\vspace{0.5cm}
+
+\subsection*{Results}
+The system was successfully developed and tested. The Spring Boot backend securely handled operations, while the H2 database correctly managed real-time event and registration data. The frontend successfully filtered events chronologically into "Upcoming" and "Completed" sections. Crucially, the \textbf{Innovation Module} operated perfectly without external APIs: the rule-based Chatbot accurately answered queries, and the custom JS Modals securely intercepted form submissions.
+
+\vspace{1.5cm} % Creates the middle section separation
+
+\subsection*{Discussions}
+This project proves that a highly functional, secure, and engaging platform can be built entirely using open-source frameworks and pure code. It directly solves the problem of fragmented campus communication by centralizing event discovery. While the H2 database is ideal for prototyping, the MVC architecture allows easy migration to a production database (like MySQL). Ultimately, the successful integration of native UX features demonstrates that institutions do not need expensive commercial software to provide a premium digital experience.
+
+\vfill % This command pushes the table exactly to the bottom third of the page!
+
+\begin{table}[h!]
+\centering
+\caption{System Performance and Feature Analysis}
+\label{tab:system_performance}
+\renewcommand{\arraystretch}{1.5} % Adds padding to rows
+% Table width adjusted to perfectly fit within the 17cm printable area (21cm A4 - 4cm margins)
+\begin{tabular}{|p{4cm}|p{6cm}|p{6cm}|}
+\hline
+\rowcolor[HTML]{E8E8E8} 
+\textbf{Metric / Feature} & \textbf{Traditional Legacy Systems} & \textbf{Proposed Smart Campus System} \\ \hline
+\textbf{Registration Process} & Manual, paper-based, or disjointed Google Forms. Prone to data entry errors. & \textbf{Automated 1-Click:} Secure, immediate database entry linked to Student ID. \\ \hline
+\textbf{Information Centralization} & Highly fragmented (Notice boards, scattered emails, WhatsApp groups). & \textbf{Unified Dashboard:} A single authoritative portal for all campus events. \\ \hline
+\textbf{User Assistance} & Relies on manual staff inquiries during office hours. & \textbf{24/7 AI Chatbot (Innovation):} Instant, automated responses to FAQs using native JS. \\ \hline
+\textbf{UI/UX Engagement} & Clunky, outdated, with disruptive native browser alerts. & \textbf{Modern \& Interactive:} Glassmorphism aesthetics with custom JS confirmation modals. \\ \hline
+\textbf{Cost of Implementation} & High (Expensive commercial licenses like Cvent). & \textbf{Cost-Effective:} Built entirely using free, open-source native technologies. \\ \hline
+\end{tabular}
+\end{table}
+
+\end{document}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus Events</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="glass fade-in">
+    <h1><a th:href="@{/}" style="text-decoration: none; color: inherit;">CampusEvents</a></h1>
+    <nav>
+        <a th:href="@{/}">Upcoming Events</a>
+        <a th:href="@{/my-registrations}">My Registrations</a>
+        <a th:href="@{/admin/dashboard}">Admin Portal</a>
+    </nav>
+</header>
+
+<div class="container" style="min-height: 80vh;">
+    <div th:if="${successMessage}" class="alert alert-success glass fade-in" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-danger glass fade-in" th:text="${errorMessage}"></div>
+    
+    <div layout:fragment="content">
+        <!-- Content will go here -->
+    </div>
+</div>
+
+<!-- Innovation Module: Custom Modal Prompt -->
+<div id="customModal" class="custom-modal-overlay">
+    <div class="custom-modal">
+        <h3 id="modalTitle">Confirm Action</h3>
+        <p id="modalMessage">Are you sure you want to proceed?</p>
+        <div class="custom-modal-actions">
+            <button id="modalCancelBtn" class="btn btn-secondary">Cancel</button>
+            <button id="modalConfirmBtn" class="btn">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<!-- Innovation Module: Campus Assistant Chatbot -->
+<div class="chatbot-container">
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <span>🤖 Campus Assistant</span>
+            <span class="chatbot-close" id="chatbotClose">&times;</span>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="chat-bubble chat-bot">Hello! I'm your Smart Campus Assistant. How can I help you today?</div>
+        </div>
+        <div class="chatbot-input-area">
+            <input type="text" id="chatbotInput" placeholder="Type your question..." autocomplete="off">
+            <button id="chatbotSendBtn">&#10148;</button>
+        </div>
+    </div>
+    <div class="chatbot-toggle" id="chatbotToggle">
+        💬
+    </div>
+</div>
+
+<script>
+    // --- Innovation Module: Custom Modal Logic ---
+    function showCustomPrompt(title, message, onConfirm) {
+        const modal = document.getElementById('customModal');
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalMessage').innerText = message;
+        
+        modal.style.display = 'flex';
+        
+        document.getElementById('modalCancelBtn').onclick = function() {
+            modal.style.display = 'none';
+        };
+        
+        document.getElementById('modalConfirmBtn').onclick = function() {
+            modal.style.display = 'none';
+            if (onConfirm) onConfirm();
+        };
+    }
+
+    // --- Innovation Module: Chatbot Logic ---
+    const chatbotToggle = document.getElementById('chatbotToggle');
+    const chatbotWindow = document.getElementById('chatbotWindow');
+    const chatbotClose = document.getElementById('chatbotClose');
+    const chatbotMessages = document.getElementById('chatbotMessages');
+    const chatbotInput = document.getElementById('chatbotInput');
+    const chatbotSendBtn = document.getElementById('chatbotSendBtn');
+
+    // Toggle Window
+    chatbotToggle.addEventListener('click', () => {
+        chatbotWindow.style.display = chatbotWindow.style.display === 'flex' ? 'none' : 'flex';
+        chatbotToggle.style.display = 'none';
+    });
+
+    chatbotClose.addEventListener('click', () => {
+        chatbotWindow.style.display = 'none';
+        chatbotToggle.style.display = 'flex';
+    });
+
+    // Handle Messages
+    function addMessage(text, sender) {
+        const div = document.createElement('div');
+        div.className = `chat-bubble chat-${sender}`;
+        div.textContent = text;
+        chatbotMessages.appendChild(div);
+        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+
+    function getBotResponse(input) {
+        input = input.toLowerCase();
+        if (input.includes('register') || input.includes('enroll')) {
+            return "To register for an event, go to 'Upcoming Events' from the top menu, find your event, and click 'Register Now'.";
+        } else if (input.includes('admin') || input.includes('portal')) {
+            return "The Admin Portal is available via the link in the top menu. You'll need admin privileges to create or manage events.";
+        } else if (input.includes('my events') || input.includes('my registrations')) {
+            return "You can view your registered events by clicking on 'My Registrations' in the navigation bar.";
+        } else if (input.includes('hello') || input.includes('hi')) {
+            return "Hello there! Let me know if you need help finding events or registering.";
+        } else if (input.includes('who are you') || input.includes('what are you')) {
+            return "I am the Smart Campus Assistant chatbot, built as an Innovation Module to help you navigate this system!";
+        } else {
+            return "I'm not sure about that. Try asking about registering, events, or the admin portal.";
+        }
+    }
+
+    function handleSend() {
+        const text = chatbotInput.value.trim();
+        if (text === '') return;
+        
+        addMessage(text, 'user');
+        chatbotInput.value = '';
+        
+        // Simulate network delay
+        setTimeout(() => {
+            const response = getBotResponse(text);
+            addMessage(response, 'bot');
+        }, 500);
+    }
+
+    chatbotSendBtn.addEventListener('click', handleSend);
+    chatbotInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleSend();
+    });
+</script>
+
+</body>
+</html>

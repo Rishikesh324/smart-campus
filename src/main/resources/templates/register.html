@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Register for Event</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="glass fade-in" style="max-width: 600px; margin: 0 auto; padding: 2rem;">
+        <h2 style="color: var(--primary); margin-bottom: 0.5rem;" th:text="${'Register: ' + event.title}">Register</h2>
+        <p style="margin-bottom: 2rem; color: #475569;">
+            <strong th:text="${#temporals.format(event.eventDate, 'dd MMM yyyy, HH:mm')}"></strong> | 
+            <span th:text="${event.location}"></span>
+        </p>
+
+        <form id="registrationForm" th:action="@{/register}" th:object="${registration}" method="post">
+            <input type="hidden" th:field="*{event.id}" />
+
+            <div class="form-group">
+                <label for="studentName">Full Name</label>
+                <input type="text" id="studentName" th:field="*{studentName}" placeholder="e.g. John Doe">
+                <span class="text-danger" th:if="${#fields.hasErrors('studentName')}" th:errors="*{studentName}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="studentEmail">Student Email</label>
+                <input type="email" id="studentEmail" th:field="*{studentEmail}" placeholder="john.doe@university.edu">
+                <span class="text-danger" th:if="${#fields.hasErrors('studentEmail')}" th:errors="*{studentEmail}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="studentId">Student ID / Roll No</label>
+                <input type="text" id="studentId" th:field="*{studentId}" placeholder="e.g. CS2024-001">
+                <span class="text-danger" th:if="${#fields.hasErrors('studentId')}" th:errors="*{studentId}"></span>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Complete Registration</button>
+        </form>
+    </div>
+
+    <!-- Innovation Module: Intercept Registration Form -->
+    <script th:inline="javascript">
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('registrationForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault(); // Stop default form submission
+                    
+                    const eventTitle = /*[[${event.title}]]*/ 'this event';
+                    
+                    // Call the globally defined custom modal function
+                    showCustomPrompt(
+                        'Confirm Registration',
+                        `Are you sure you want to register for "${eventTitle}"?`,
+                        function() {
+                            // On Confirm, submit the form
+                            form.submit();
+                        }
+                    );
+                });
+            }
+        });
+    </script>
+</div>
+</body>
+</html>
